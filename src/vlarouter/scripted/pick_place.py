@@ -18,6 +18,10 @@ class PickPlaceParams:
     grasp_steps: int = 15
     release_steps: int = 15
     noise: float = 0.01
+    action_noise: float = 0.0
+    perturb_prob: float = 0.0
+    perturb_steps: int = 6
+    perturb_scale: float = 0.7
 
 
 class ScriptedPickPlace:
@@ -61,6 +65,8 @@ class ScriptedPickPlace:
         ]
         self.stage = 0
         self.counter = 0
+        self.perturb_left = 0
+        self.perturb_dir = np.zeros(3)
 
     def select_action(self, obs: dict) -> np.ndarray:
         action = np.zeros(7, dtype=np.float32)
@@ -80,3 +86,18 @@ class ScriptedPickPlace:
         if np.linalg.norm(err) < self.p.tol or self.counter > 120:
             self.stage, self.counter = self.stage + 1, 0
         return action
+
+    def perturb(self, action: np.ndarray) -> np.ndarray:
+        p = self.p
+        out = action.copy()
+        out[:3] += self.rng.normal(0, p.action_noise, 3)
+        moving = self.stage < len(self.plan) and self.plan[self.stage][0] == "move"
+        if self.perturb_left == 0 and moving and self.rng.random() < p.perturb_prob:
+            d = self.rng.normal(0, 1, 3)
+            self.perturb_dir = p.perturb_scale * d / np.linalg.norm(d)
+            self.perturb_left = p.perturb_steps
+        if self.perturb_left > 0:
+            out[:3] = self.perturb_dir
+            self.perturb_left -= 1
+        out[:3] = np.clip(out[:3], -1, 1)
+        return out

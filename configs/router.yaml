@@ -6,7 +6,7 @@ encoder:
   spatial_pool: 4
 calibration:
   target_expert: libero90_t49_tomato_basket
-  target_cache: cache/features/libero90_t49_scripted.pt
+  target_cache: cache/features/libero90_t49_dart.pt
   heldout_paraphrases:
     - could you put the tomato sauce in the basket
     - drop the tomato sauce into the basket

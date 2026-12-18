@@ -46,7 +46,7 @@ class SiglipEncoder:
         b, n, d = patches.shape
         side = int(math.isqrt(n))
         grid = patches.transpose(1, 2).reshape(b, d, side, side)
-        spatial = F.adaptive_avg_pool2d(grid, self.spatial_pool).flatten(2).transpose(1, 2)
+        spatial = F.adaptive_avg_pool2d(grid.cpu(), self.spatial_pool).to(self.device).flatten(2).transpose(1, 2)
         return torch.cat([pooled, spatial], dim=1)
 
     @torch.inference_mode()

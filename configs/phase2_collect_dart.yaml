@@ -1,0 +1,19 @@
+suite: libero_90
+task_id: 49
+image_size: 360
+seed: 100000
+n_success: 200
+max_attempts: 500
+settle_steps: 10
+n_videos: 5
+repo_id: local/libero90_t49_dart
+dataset_root: cache/datasets/libero90_t49_dart
+out: outputs/phase2_dart
+controller:
+  obj: tomato_sauce_1
+  target: basket_1
+  noise: 0.01
+  action_noise: 0.2
+  perturb_prob: 0.02
+  perturb_steps: 6
+  perturb_scale: 0.7

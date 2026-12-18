@@ -1,0 +1,42 @@
+name: libero90_t49_tomato_basket
+suite: libero_90
+task_id: 49
+device: mps
+seed: 0
+dataset:
+  repo_id: local/libero90_t49_dart
+  root: cache/datasets/libero90_t49_dart
+cache_path: cache/features/libero90_t49_dart.pt
+experts_dir: experts
+encoder:
+  model: google/siglip-base-patch16-224
+  spatial_pool: 4
+  batch_size: 64
+paraphrases:
+  - pick up the tomato sauce and put it in the basket
+  - put the tomato sauce in the basket
+  - place the tomato sauce into the basket
+  - grab the tomato sauce and drop it in the basket
+  - move the tomato sauce can into the basket
+  - pick the tomato sauce up and place it inside the basket
+  - put the can of tomato sauce in the basket
+  - take the tomato sauce and put it into the basket
+model:
+  d_model: 256
+  n_heads: 8
+  n_layers: 6
+  ff_dim: 1024
+  dropout: 0.1
+  chunk: 16
+train:
+  steps: 20000
+  batch_size: 128
+  lr: 0.0001
+  weight_decay: 0.0001
+  warmup_steps: 500
+  grad_clip: 1.0
+  val_frac: 0.1
+  log_every: 500
+inference:
+  execute_steps: 8
+  temporal_ensemble: false

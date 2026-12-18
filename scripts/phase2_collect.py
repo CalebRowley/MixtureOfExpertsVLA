@@ -30,7 +30,7 @@ def run_demo(env, ctl, settle_steps: int):
     for _ in range(env.max_steps):
         action = ctl.select_action(obs)
         frames.append((obs, action))
-        obs, success, _ = env.step(action)
+        obs, success, _ = env.step(ctl.perturb(action))
         if ctl.stage >= len(ctl.plan):
             extra += 1
             if extra >= settle_steps:
