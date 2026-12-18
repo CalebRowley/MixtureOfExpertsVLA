@@ -55,3 +55,26 @@ python scripts/phase4_register.py                   # prototypes.pt
 python scripts/phase4_calibrate.py                  # ~130 env resets, writes threshold to configs/router.yaml
 python scripts/phase5_eval.py                       # expert, routed, smolvla x 50 episodes -> outputs/eval/results.json
 ```
+
+## Results (Phase 5, libero_90 #49, 50 eval init states, seeds 1000–1049)
+
+| Policy | Success | Latency (ms/step, MPS) |
+|---|---|---|
+| SmolVLA (`lerobot/smolvla_libero`) | 0% (0/50) | 16.4 |
+| RoutedPolicy (router in the loop) | **62% (31/50)** | 3.8 |
+| Expert alone (oracle routing) | 62% (31/50) | 3.8 |
+
+Success criterion (≥ +30 points over SmolVLA) met: +62 points. The router sent all 50 episodes to the expert.
+
+Router calibration (`outputs/router/calibration.json`): threshold 0.955. Held-out paraphrases × held-out first frames route to the expert 80/80.
+1 of 128 other LIBERO tasks is misrouted: libero_90 #48 "pick up the ketchup and put it in the basket" (same scene).
+
+Notes:
+- The first expert trained on noise-free scripted demos scored 0/5: no recovery data, so small errors compounded.
+  Fixed by DART-style collection (`configs/phase2_collect_dart.yaml`): random action noise and short push bursts are executed,
+  while the controller's clean corrective action is recorded as the label. Old expert kept in `outputs/old_experts/`.
+- Expert pipeline uses `configs/phase3_expert_dart.yaml`.
+
+Open issues:
+- Router confuses same-scene tasks with near-identical instructions (#48). A second expert for that task, or more weight on the object noun, would be needed.
+- Remaining expert failures mostly hover over the can without grasping.
