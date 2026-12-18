@@ -1,0 +1,15 @@
+suite: libero_90
+task_id: 49
+image_size: 360
+seed: 100000
+n_success: 200
+max_attempts: 400
+settle_steps: 10
+n_videos: 5
+repo_id: local/libero90_t49_scripted
+dataset_root: cache/datasets/libero90_t49_scripted
+out: outputs/phase2
+controller:
+  obj: tomato_sauce_1
+  target: basket_1
+  noise: 0.01
