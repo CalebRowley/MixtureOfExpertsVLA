@@ -26,3 +26,12 @@ Exact versions: `requirements.lock`.
 Open issues:
 - LeRobot marks LIBERO Linux-only; manual `hf-libero` install works on macOS with `MUJOCO_GL=cgl`.
 - Plan asked for Python 3.10/3.11; current LeRobot requires ≥ 3.12.
+
+### Phase 1: done
+- Baseline: `lerobot/smolvla_libero`. Target task: libero_90 #49 (see `docs/target_task.md`).
+- `python scripts/phase1_baseline.py --tasks libero_90:0-89 --n-episodes 5` screens SmolVLA (results in `outputs/baseline/`).
+- `python scripts/phase1_rank.py --n 5` ranks the screen.
+- Policy interface for every eval: `reset(instruction, first_obs)` + `select_action(obs) -> (7,)` (`src/vlarouter/eval/rollout.py`).
+
+Open issues:
+- Target-task baseline only has 25 episodes (0 successes); full 50 deferred to Phase 5.

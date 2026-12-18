@@ -1,0 +1,7 @@
+checkpoint: lerobot/smolvla_libero
+device: mps
+seed: 1000
+n_episodes: 10
+n_videos: 2
+tasks:
+  - libero_90:0-89
