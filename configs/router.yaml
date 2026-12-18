@@ -1,0 +1,16 @@
+experts_dir: experts
+threshold: 0.9
+device: mps
+encoder:
+  model: google/siglip-base-patch16-224
+  spatial_pool: 4
+calibration:
+  target_expert: libero90_t49_tomato_basket
+  target_cache: cache/features/libero90_t49_scripted.pt
+  heldout_paraphrases:
+    - could you put the tomato sauce in the basket
+    - drop the tomato sauce into the basket
+    - the tomato sauce goes in the basket
+    - stash the tomato sauce can in the basket
+  negative_suites: [libero_90, libero_spatial, libero_object, libero_goal, libero_10]
+  negative_seed: 7

@@ -7,6 +7,7 @@ dependencies = [
     "hf-libero>=0.1.6,<0.2.0",
     "imageio[ffmpeg]",
     "pyyaml",
+    "sentencepiece",
 ]
 
 [build-system]

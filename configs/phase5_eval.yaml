@@ -1,0 +1,12 @@
+suite: libero_90
+task_id: 49
+expert: libero90_t49_tomato_basket
+router_config: configs/router.yaml
+smolvla_checkpoint: lerobot/smolvla_libero
+device: mps
+seed: 1000
+first_init_state: 0
+n_episodes: 50
+n_videos: 10
+out: outputs/eval
+policies: [expert, routed, smolvla]

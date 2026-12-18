@@ -35,3 +35,23 @@ Open issues:
 
 Open issues:
 - Target-task baseline only has 25 episodes (0 successes); full 50 deferred to Phase 5.
+
+### Phase 2: code done, full collection not run yet
+- Scripted controller: `src/vlarouter/scripted/pick_place.py` (ground-truth poses, waypoint P-control, per-episode noise). 6/6 in tests.
+- Training demos use random placements with seeds from 100000, disjoint from the 50 fixed eval init states.
+
+### Phases 3–5: code done and smoke-tested on 1 demo, not run at scale
+- Encoder: SigLIP base, frozen, 17 tokens/camera (pooled + 4×4 pool). Expert head: 5.16M params, chunk 16, executes 8.
+- Router: prototypes = normalized concat(text emb, first-frame agentview pooled emb); cosine NN + threshold, else SmolVLA.
+- New expert = new folder in `experts/` with `head.pt`, `norm_stats.json`, `prototypes.pt`, `meta.json`.
+
+## Remaining compute steps (run in order, plugged in)
+
+```
+python scripts/phase2_collect.py --overwrite        # ~35 min, 200 demos
+python scripts/phase3_cache.py                      # SigLIP features for all frames
+python scripts/phase3_train.py                      # expert head, 20k steps on MPS
+python scripts/phase4_register.py                   # prototypes.pt
+python scripts/phase4_calibrate.py                  # ~130 env resets, writes threshold to configs/router.yaml
+python scripts/phase5_eval.py                       # expert, routed, smolvla x 50 episodes -> outputs/eval/results.json
+```
